@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@layer components {
+  .opcao-pagamento {
+    @apply flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-[#2b3140] bg-[#151821] px-4 py-3;
+  }
+
+  .opcao-pagamento:has(input:checked) {
+    @apply border-[#f59e0b] bg-[#f59e0b]/5;
+  }
+
+  .opcao-pagamento input[type="radio"] {
+    @apply size-4 shrink-0 accent-[#f59e0b];
+    color-scheme: dark;
+  }
+
+  .atalho-valor {
+    @apply min-h-10 cursor-pointer rounded-lg border border-[#2b3140] bg-[#151821] px-2 py-2 text-xs font-medium text-slate-300 hover:border-[#f59e0b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f59e0b];
+  }
+}
+
+.menu-lateral {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(19rem, 85vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid #2b3140;
+  background: #151821;
+  color: #fff;
+}
+
+.menu-lateral::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.menu-lateral[open] {
+  animation: abrir-painel 220ms ease-out;
+}
+
+body:has(.menu-lateral[open]) {
+  overflow: hidden;
+}
+
+@keyframes abrir-painel {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-lateral[open] {
+    animation: none;
+  }
+}
+
+@layer components {
+  .item-menu {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5;
+  }
+
+  .item-menu img {
+    @apply shrink-0;
+  }
+
+  .item-menu[aria-current="page"] {
+    @apply border-l-2 border-[#f59e0b] bg-[#f59e0b]/10 font-semibold text-white;
+  }
+
+  .acao-topo {
+    @apply grid size-10 shrink-0 place-items-center rounded-xl border border-[#2b3140] bg-[#1c202b];
+  }
+
+  .icone-pagamento {
+    @apply grid size-9 shrink-0 place-items-center rounded-xl bg-[#292f3f];
+  }
+}
